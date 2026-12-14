@@ -8,6 +8,7 @@ def _tomita(mask, cadj, best):
     # the original), Tomita-style branch and bound with greedy colouring.
     def expand(r, p):
         nonlocal best
+        bits = BITS  # local alias: expand is the hot loop
         verts = []
         colors = []
         color = 0
@@ -32,7 +33,7 @@ def _tomita(mask, cadj, best):
                 expand(r + 1, new_p)
             elif r + 1 > best:
                 best = r + 1
-            p &= ~BITS[v]
+            p &= ~bits[v]
 
     if mask:
         expand(0, mask)
